@@ -1,0 +1,23 @@
+{
+  "demo_days": 5,
+  "starting_cash": 10000.0,
+  "risk_per_trade": 100.0,
+  "daily_loss_limit": 300.0,
+  "max_open_positions": 4,
+  "max_position_pct": 0.25,
+  "max_trades_per_day": 8,
+  "min_reward_risk": 1.5,
+  "taker_fee": 0.004,
+  "slippage": 0.0005,
+  "max_spread": 0.003,
+  "min_stop_pct": 0.02,
+  "max_stop_pct": 0.06,
+  "time_stop_hours": 48,
+  "timemachine_replays": 10000,
+  "timemachine_min_ev_r": 0.05,
+  "crash_guard_pct": 0.04,
+  "news_block_hours": 12,
+  "max_bar_age_minutes": 40,
+  "universe": ["XBTUSD","ETHUSD","SOLUSD","XRPUSD","ADAUSD","XDGUSD","AVAXUSD","LINKUSD","DOTUSD","LTCUSD","BCHUSD","ATOMUSD","UNIUSD","NEARUSD","SUIUSD","AAVEUSD","TRXUSD","XLMUSD","ARBUSD","OPUSD"],
+  "names": {"XBTUSD":"BTC","XDGUSD":"DOGE"}
+}
