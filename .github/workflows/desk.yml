@@ -1,4 +1,6 @@
 name: crypto-demo-desk
+# A self-sustaining loop: each run trades a cycle every 15 minutes for ~5.6 hours,
+# then starts the next run itself. Cron and pushes only (re)start the loop if it ever stops.
 on:
   schedule:
     - cron: "*/15 * * * *"
@@ -8,24 +10,43 @@ on:
     paths-ignore: ["state/**"]
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: desk
   cancel-in-progress: false
 jobs:
-  cycle:
+  loop:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run one desk cycle (paper money)
-        run: python3 -m desk.run
-      - name: Save the ledger
+      - name: Trade a cycle every 15 minutes (paper money)
         run: |
           git config user.name "demo-desk-bot"
           git config user.email "demo-desk-bot@users.noreply.github.com"
-          git add state
-          git commit -m "desk cycle $(date -u +%FT%TZ)" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          end=$(( $(date +%s) + 335*60 ))
+          while :; do
+            git pull -q --rebase || true
+            if python3 -c "import json,sys; s=json.load(open('state/ledger.json')); sys.exit(0 if s.get('status')=='finished' else 1)" 2>/dev/null; then
+              echo "demo finished"; touch /tmp/stop; break
+            fi
+            python3 -m desk.run || echo "cycle failed, will retry next slot"
+            git add state
+            if git commit -qm "desk cycle $(date -u +%FT%TZ)"; then
+              for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            fi
+            now=$(date +%s)
+            next=$(( (now / 900 + 1) * 900 + 20 ))
+            [ $next -ge $end ] && break
+            sleep $(( next - now ))
+          done
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f /tmp/stop ] && exit 0
+          gh workflow run desk.yml --ref main -R "${{ github.repository }}"
