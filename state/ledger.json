@@ -1,0 +1,59 @@
+{
+ "blocks": {},
+ "cash": 10000.0,
+ "closed": [],
+ "day": {
+  "date": "2026-12-04",
+  "realized": 0.0,
+  "trades": 0
+ },
+ "ends_at": 1796817623,
+ "equity": 10000.0,
+ "errors": [],
+ "last_run": 1796385623,
+ "notes": {
+  "analyst": {
+   "best": [
+    [
+     5.0,
+     "ARB"
+    ],
+    [
+     4.65,
+     "NEAR"
+    ],
+    [
+     3.87,
+     "SOL"
+    ]
+   ],
+   "breadth": "1/20 coins above their 15m EMA50",
+   "btc": 51035.5,
+   "btc_24h": -2.63,
+   "btc_trend": "down",
+   "crash": null,
+   "worst": [
+    [
+     -6.1,
+     "XRP"
+    ],
+    [
+     -3.02,
+     "UNI"
+    ],
+    [
+     -2.63,
+     "BTC"
+    ]
+   ]
+  },
+  "news_blocks": {},
+  "scanner": "20 coins scanned, 0 setups",
+  "sentiment": "Fear & Greed 6 (Extreme Fear)"
+ },
+ "positions": [],
+ "runs": 1,
+ "started_at": 1796385623,
+ "status": "running",
+ "unrealized": 0.0
+}
