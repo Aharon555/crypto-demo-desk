@@ -43,7 +43,8 @@ def equity_of(state, tickers):
     unreal = 0.0
     for p in state["positions"]:
         t = tickers.get(p["pair"])
-        px = t["bid"] if t else p["entry"]
+        px = t["bid"] if t else p.get("mark", p["entry"])
+        p["mark"] = px
         eq += px * p["qty"]
         unreal += (px - p["entry"]) * p["qty"] - p["fees"]
     return eq, unreal
