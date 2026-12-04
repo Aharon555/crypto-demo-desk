@@ -88,7 +88,8 @@ def cycle(cfg, data, state_dir, log=print):
     # 10, 11, 2
     an = A.analyst(market, cfg, now)
     se = A.sentiment(data.fear_greed())
-    bad = A.news_monitor(data.headlines(), cfg, now)
+    heads = data.headlines()
+    bad = A.news_monitor(heads, cfg, now)
     for pair, titles in bad.items():
         state["blocks"][pair] = {"until": now + cfg["news_block_hours"] * 3600, "why": titles[0][:140]}
     state["blocks"] = {p: b for p, b in state["blocks"].items() if b["until"] > now}
@@ -120,7 +121,7 @@ def cycle(cfg, data, state_dir, log=print):
     eq, unreal = equity_of(state, tickers)
     state["unrealized"] = unreal
     state["equity"] = round(eq, 2)
-    state["notes"] = {"analyst": an, "sentiment": se["note"], "news_blocks": blocks,
+    state["notes"] = {"analyst": an, "sentiment": se["note"], "news_blocks": blocks, "news": "%d headlines read" % len(heads),
                       "scanner": "%d coins scanned, %d setups" % (len(market), len(cands))}
     state["errors"] = (state.get("errors", []) + ["%s %s" % (il(now), e) for e in errors])[-30:]
     save(spath, state)
@@ -168,7 +169,7 @@ def write_report(state, cfg, decisions, closed_now, tickers, path):
     n = state["notes"]
     L += ["", "## Team notes", "- Analyst: %s" % json.dumps(n.get("analyst")),
           "- Sentiment: %s" % n.get("sentiment"), "- Scanner: %s" % n.get("scanner"),
-          "- News blocks: %s" % (n.get("news_blocks") or "none"), "", "## This run's decisions"]
+          "- News: %s, blocks: %s" % (n.get("news"), n.get("news_blocks") or "none"), "", "## This run's decisions"]
     for d in decisions:
         L.append("- %s %s: %s %s" % (A.coin(d["pair"], cfg), d["setup"], d.get("verdict"),
                                      "; ".join(d.get("reasons") or [d.get("entry_timer", "")])))
