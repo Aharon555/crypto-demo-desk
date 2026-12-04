@@ -1,6 +1,6 @@
 # Crypto Demo Desk (paper money)
 
-Updated Fri 04/12 14:03 Israel time. Demo Fri 04/12 14:00 -> Wed 09/12 14:00, status **running**.
+Updated Fri 04/12 14:04 Israel time. Demo Fri 04/12 14:00 -> Wed 09/12 14:00, status **running**.
 
 **Equity $10000.00** (+0.00, +0.00%), cash $10000.00, open P&L +0.00
 Closed trades 0, wins 0, today realized +0.00, trades today 0
