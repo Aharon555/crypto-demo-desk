@@ -10,50 +10,50 @@
  "ends_at": 1796817623,
  "equity": 10000.0,
  "errors": [],
- "last_run": 1796396421,
+ "last_run": 1796397320,
  "notes": {
   "analyst": {
    "best": [
     [
-     1.86,
+     1.77,
      "ARB"
     ],
     [
-     -0.14,
-     "ETH"
+     -0.3,
+     "TRX"
     ],
     [
-     -0.39,
+     -1.15,
      "DOGE"
     ]
    ],
    "breadth": "2/20 coins above their 15m EMA50",
-   "btc": 51404.4,
-   "btc_24h": -2.56,
+   "btc": 51161.7,
+   "btc_24h": -3.28,
    "btc_trend": "down",
    "crash": null,
    "worst": [
     [
-     -7.3,
-     "XRP"
-    ],
-    [
-     -7.06,
+     -7.95,
      "UNI"
     ],
     [
-     -4.41,
+     -7.84,
+     "XRP"
+    ],
+    [
+     -6.01,
      "DOT"
     ]
    ]
   },
   "news": "30 headlines read",
   "news_blocks": {},
-  "scanner": "20 coins scanned, 1 setups",
+  "scanner": "20 coins scanned, 0 setups",
   "sentiment": "Fear & Greed 6 (Extreme Fear)"
  },
  "positions": [],
- "runs": 11,
+ "runs": 12,
  "started_at": 1796385623,
  "status": "running",
  "unrealized": 0.0
