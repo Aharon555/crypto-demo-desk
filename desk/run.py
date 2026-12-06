@@ -109,7 +109,7 @@ def cycle(cfg, data, state_dir, log=print):
             plan = A.exit_planner(cand, t["ask"], cfg, now)
             tm = A.time_machine(market[cand["pair"]], plan, cand, cfg)
             order = A.budget(plan, cfg, eq, state["cash"], se["risk_mult"])
-            verdict, reasons = A.risk_manager(order, plan, cand, tm, t, state, cfg, blocks, an["crash"], now)
+            verdict, reasons = A.risk_manager(order, plan, cand, tm, t, state, cfg, blocks, an["crash"], now, an.get("breadth_n"))
             d.update(plan=plan, time_machine=tm, order=order, verdict=verdict, reasons=reasons)
             if verdict == "PASS":
                 pos = A.broker_buy(state, cand, plan, order, t, cfg, now)

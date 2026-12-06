@@ -180,6 +180,13 @@ def time_machine(f, plan, cand, cfg, seed=19):
         pc = bars[k - 1]["c"]
         b = bars[k]
         pool[(b["t"] // BAR) % SLOTS].append((b["o"] / pc, b["h"] / pc, b["l"] / pc, b["c"] / pc))
+    if cfg.get("tm_detrend"):
+        # remove the window's average drift so last week's trend doesn't decide the verdict
+        import math
+        all_c = [x for cell in pool for x in cell]
+        if all_c:
+            mu = math.exp(sum(math.log(x[3]) for x in all_c) / len(all_c))
+            pool = [[(o / mu, h / mu, l / mu, c / mu) for o, h, l, c in cell] for cell in pool]
     entry, stop, target = plan["entry"], plan["stop"], plan["target"]
     risk = entry - stop
     fr = cfg["taker_fee"] + cfg["slippage"]
@@ -236,8 +243,11 @@ def budget(plan, cfg, equity, cash, risk_mult=1.0):
 
 # ------------------------------------------------------------------ 6. Risk Manager
 
-def risk_manager(order, plan, cand, tm, ticker, state, cfg, blocks, crash, now):
+def risk_manager(order, plan, cand, tm, ticker, state, cfg, blocks, crash, now, breadth=None):
     reasons = []
+    need = cfg.get("regime_min_breadth")
+    if need and breadth is not None and breadth[0] < need:
+        reasons.append("market regime: %d/%d coins above their EMA50 (need %d)" % (breadth[0], breadth[1], need))
     pair = cand["pair"]
     if state["status"] != "running":
         reasons.append("demo is not running")
@@ -264,7 +274,8 @@ def risk_manager(order, plan, cand, tm, ticker, state, cfg, blocks, crash, now):
         reasons.append("position too small ($%.2f)" % order["notional"])
     if tm["ev_r"] < cfg["timemachine_min_ev_r"]:
         reasons.append("time machine: expected %.2fR after fees (need %.2fR)" % (tm["ev_r"], cfg["timemachine_min_ev_r"]))
-    if tm["history_n"] >= 5 and tm["history_ev_r"] is not None and tm["history_ev_r"] < -0.3:
+    if (cfg.get("history_gate", True) and tm["history_n"] >= 5 and tm["history_ev_r"] is not None
+            and tm["history_ev_r"] < -0.3):
         reasons.append("history: this setup averaged %.2fR on this coin" % tm["history_ev_r"])
     if now >= state["ends_at"]:
         reasons.append("demo window over")
@@ -353,6 +364,7 @@ def analyst(market, cfg, now):
             above += f["c"][-1] > f["ema50"][-1]
             movers.append((round((f["c"][-1] / f["c"][-97] - 1) * 100, 2), coin(pair, cfg)))
     note["breadth"] = "%d/%d coins above their 15m EMA50" % (above, total)
+    note["breadth_n"] = [above, total]
     movers.sort()
     note["worst"] = movers[:3]
     note["best"] = movers[-3:][::-1]
