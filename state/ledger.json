@@ -10,39 +10,39 @@
  "ends_at": 1796817623,
  "equity": 10000.0,
  "errors": [],
- "last_run": 1796559321,
+ "last_run": 1796560220,
  "notes": {
   "analyst": {
    "best": [
     [
-     18.32,
+     19.05,
      "ARB"
     ],
     [
-     12.0,
-     "XLM"
+     13.73,
+     "AAVE"
     ],
     [
-     10.96,
-     "AAVE"
+     12.91,
+     "XLM"
     ]
    ],
    "breadth": "20/20 coins above their 15m EMA50",
-   "btc": 45113.8,
-   "btc_24h": 5.78,
+   "btc": 45759.4,
+   "btc_24h": 8.89,
    "btc_trend": "down",
    "crash": null,
    "worst": [
     [
-     0.52,
-     "LTC"
-    ],
-    [
-     1.26,
+     0.91,
      "TRX"
     ],
     [
-     2.09,
+     2.96,
+     "LTC"
+    ],
+    [
+     4.65,
      "LINK"
     ]
    ]
@@ -53,7 +53,7 @@
   "sentiment": "Fear & Greed 8 (Extreme Fear)"
  },
  "positions": [],
- "runs": 200,
+ "runs": 201,
  "started_at": 1796385623,
  "status": "running",
  "unrealized": 0.0
