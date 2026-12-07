@@ -1,6 +1,6 @@
 # Crypto Demo Desk (paper money)
 
-Updated Mon 07/12 13:45 Israel time. Demo Fri 04/12 14:00 -> Wed 09/12 14:00, status **running**.
+Updated Mon 07/12 14:00 Israel time. Demo Fri 04/12 14:00 -> Wed 09/12 14:00, status **running**.
 
 **Equity $10000.00** (+0.00, +0.00%), cash $10000.00, open P&L +0.00
 Closed trades 0, wins 0, today realized +0.00, trades today 0
@@ -11,10 +11,10 @@ Closed trades 0, wins 0, today realized +0.00, trades today 0
 ## Last 10 closed trades
 
 ## Team notes
-- Analyst: {"crash": null, "btc": 47793.1, "btc_24h": 5.98, "btc_trend": "up", "breadth": "12/20 coins above their 15m EMA50", "worst": [[-6.21, "ARB"], [-3.69, "NEAR"], [0.13, "DOT"]], "best": [[8.17, "BCH"], [7.77, "ATOM"], [7.53, "XRP"]]}
+- Analyst: {"crash": null, "btc": 47575.8, "btc_24h": 5.86, "btc_trend": "up", "breadth": "11/20 coins above their 15m EMA50", "worst": [[-5.41, "ARB"], [-3.11, "NEAR"], [0.6, "DOT"]], "best": [[8.64, "BCH"], [7.12, "ATOM"], [6.99, "XRP"]]}
 - Sentiment: Fear & Greed 6 (Extreme Fear)
-- Scanner: 20 coins scanned, 1 setups
+- Scanner: 20 coins scanned, 0 setups
 - News: 30 headlines read, blocks: none
 
 ## This run's decisions
-- SOL pullback: BLOCK time machine: expected -0.53R after fees (need 0.05R); history: this setup averaged -0.85R on this coin
+- no setups
