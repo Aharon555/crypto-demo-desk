@@ -1,6 +1,6 @@
 # Crypto Demo Desk (paper money)
 
-Updated Mon 07/12 21:00 Israel time. Demo Fri 04/12 14:00 -> Wed 09/12 14:00, status **running**.
+Updated Mon 07/12 21:15 Israel time. Demo Fri 04/12 14:00 -> Wed 09/12 14:00, status **running**.
 
 **Equity $10000.00** (+0.00, +0.00%), cash $10000.00, open P&L +0.00
 Closed trades 0, wins 0, today realized +0.00, trades today 0
@@ -11,10 +11,12 @@ Closed trades 0, wins 0, today realized +0.00, trades today 0
 ## Last 10 closed trades
 
 ## Team notes
-- Analyst: {"crash": null, "btc": 47449.8, "btc_24h": 3.09, "btc_trend": "up", "breadth": "7/20 coins above their 15m EMA50", "worst": [[-5.89, "NEAR"], [-4.96, "ARB"], [-3.38, "OP"]], "best": [[5.7, "BCH"], [3.37, "XLM"], [3.09, "BTC"]]}
+- Analyst: {"crash": null, "btc": 47592.9, "btc_24h": 3.31, "btc_trend": "up", "breadth": "9/20 coins above their 15m EMA50", "worst": [[-5.73, "NEAR"], [-4.7, "ARB"], [-3.22, "SOL"]], "best": [[5.86, "BCH"], [4.04, "XLM"], [3.31, "BTC"]]}
 - Sentiment: Fear & Greed 6 (Extreme Fear)
-- Scanner: 20 coins scanned, 0 setups
+- Scanner: 20 coins scanned, 3 setups
 - News: 30 headlines read, blocks: none
 
 ## This run's decisions
-- no setups
+- BTC pullback: BLOCK time machine: expected -0.60R after fees (need 0.05R); history: this setup averaged -0.55R on this coin
+- XRP pullback: BLOCK time machine: expected -0.53R after fees (need 0.05R)
+- SUI pullback: BLOCK time machine: expected -0.40R after fees (need 0.05R); history: this setup averaged -1.27R on this coin
