@@ -18,6 +18,6 @@ Closed trades 0, wins 0, today realized +0.00, trades today 0
 
 ## This run's decisions
 - BTC pullback: BLOCK time machine: expected -0.86R after fees (need 0.05R)
-- ETH pullback: BLOCK time machine: expected -0.73R after fees (need 0.05R)
-- XRP pullback: BLOCK time machine: expected -0.62R after fees (need 0.05R)
+- ETH pullback: BLOCK time machine: expected -0.72R after fees (need 0.05R)
+- XRP pullback: BLOCK time machine: expected -0.63R after fees (need 0.05R)
 - ADA pullback: BLOCK time machine: expected -0.65R after fees (need 0.05R); history: this setup averaged -0.91R on this coin
