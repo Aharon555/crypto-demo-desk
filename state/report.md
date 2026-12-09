@@ -1,6 +1,6 @@
 # Crypto Demo Desk (paper money)
 
-Updated Wed 09/12 11:15 Israel time. Demo Fri 04/12 14:00 -> Wed 09/12 14:00, status **running**.
+Updated Wed 09/12 11:30 Israel time. Demo Fri 04/12 14:00 -> Wed 09/12 14:00, status **running**.
 
 **Equity $10000.00** (+0.00, +0.00%), cash $10000.00, open P&L +0.00
 Closed trades 0, wins 0, today realized +0.00, trades today 0
@@ -11,7 +11,7 @@ Closed trades 0, wins 0, today realized +0.00, trades today 0
 ## Last 10 closed trades
 
 ## Team notes
-- Analyst: {"crash": null, "btc": 48409.3, "btc_24h": 1.41, "btc_trend": "up", "breadth": "11/20 coins above their 15m EMA50", "worst": [[-4.96, "ARB"], [-4.58, "NEAR"], [-4.38, "OP"]], "best": [[1.41, "BTC"], [1.18, "AAVE"], [0.78, "SOL"]]}
+- Analyst: {"crash": null, "btc": 48261.3, "btc_24h": 0.7, "btc_trend": "up", "breadth": "7/20 coins above their 15m EMA50", "worst": [[-5.7, "NEAR"], [-5.33, "OP"], [-5.09, "ARB"]], "best": [[0.7, "BTC"], [0.61, "TRX"], [0.15, "XRP"]]}
 - Sentiment: Fear & Greed 5 (Extreme Fear)
 - Scanner: 20 coins scanned, 0 setups
 - News: 30 headlines read, blocks: none
