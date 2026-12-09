@@ -17,5 +17,5 @@ Closed trades 0, wins 0, today realized +0.00, trades today 0
 - News: 30 headlines read, blocks: none
 
 ## This run's decisions
-- TRX breakout: BLOCK time machine: expected -1.05R after fees (need 0.05R)
-- XLM pullback: BLOCK time machine: expected -0.37R after fees (need 0.05R); history: this setup averaged -0.34R on this coin
+- TRX breakout: BLOCK time machine: expected -1.06R after fees (need 0.05R)
+- XLM pullback: SKIP ran away: ask 0.121671 vs trigger 0.121396
